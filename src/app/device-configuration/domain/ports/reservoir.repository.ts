@@ -6,4 +6,5 @@ export abstract class ReservoirRepository {
   abstract get(id: string, signal?: AbortSignal): Promise<ReservoirDetail>;
   abstract create(request: CreateReservoir): Promise<Reservoir>;
   abstract deactivate(id: string): Promise<void>;
+  abstract updateDescription(id: string, name: string, location: string): Promise<void>;
 }

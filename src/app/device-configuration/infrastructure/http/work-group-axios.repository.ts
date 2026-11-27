@@ -39,6 +39,9 @@ export class WorkGroupAxiosRepository implements WorkGroupRepository {
     });
     return mapGroup(data);
   }
+  async updateDescription(id: string, name: string, purpose: string, classification: string) {
+    await apiClient.patch('/v1/groups/' + encodeURIComponent(id) + '/description', { name, purpose, classification });
+  }
   async deactivate(id: string) {
     await apiClient.patch('/v1/groups/' + encodeURIComponent(id) + '/status', {
       status: 'INACTIVE',

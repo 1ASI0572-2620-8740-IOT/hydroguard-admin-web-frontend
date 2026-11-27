@@ -21,6 +21,36 @@
         </div>
       }
     </header>
+    @if (!editingDescription()) {
+      <button mat-stroked-button type="button" [disabled]="actions.submitting()" (click)="editDescription()">
+        Editar datos del grupo
+      </button>
+    } @else {
+      <form class="panel" [formGroup]="descriptionForm" (ngSubmit)="saveDescription()">
+        <h2>Editar datos del grupo</h2>
+        <mat-form-field>
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="name" maxlength="100" [readonly]="actions.submitting()" />
+          <mat-error>Escribe entre 3 y 100 caracteres.</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Propósito</mat-label>
+          <input matInput formControlName="purpose" maxlength="500" [readonly]="actions.submitting()" />
+          <mat-error>Escribe entre 3 y 500 caracteres.</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Cultivo, proceso o área</mat-label>
+          <input matInput formControlName="classification" maxlength="100" [readonly]="actions.submitting()" />
+          <mat-error>Usa como máximo 100 caracteres.</mat-error>
+        </mat-form-field>
+        <div class="actions">
+          <button mat-flat-button type="submit" [disabled]="actions.submitting()">Guardar</button>
+          <button mat-button type="button" [disabled]="actions.submitting()" (click)="editingDescription.set(false)">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    }
     <div class="panel">
       <dl>
         <dt>Segmento heredado</dt>

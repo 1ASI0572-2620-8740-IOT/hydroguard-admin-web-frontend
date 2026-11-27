@@ -30,6 +30,9 @@ export class ReservoirAxiosRepository implements ReservoirRepository {
     const { data } = await apiClient.post<ReservoirDto>('/v1/reservoirs', { ...request });
     return mapReservoir(data);
   }
+  async updateDescription(id: string, name: string, location: string) {
+    await apiClient.patch('/v1/reservoirs/' + encodeURIComponent(id) + '/description', { name, location });
+  }
   async deactivate(id: string) {
     await apiClient.patch('/v1/reservoirs/' + encodeURIComponent(id) + '/status', {
       status: 'INACTIVE',
