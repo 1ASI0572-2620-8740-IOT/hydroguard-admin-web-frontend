@@ -17,6 +17,31 @@
         </button>
       }
     </header>
+    @if (!editingDescription()) {
+      <button mat-stroked-button type="button" [disabled]="actions.submitting()" (click)="editDescription()">
+        Editar datos del reservorio
+      </button>
+    } @else {
+      <form class="panel" [formGroup]="descriptionForm" (ngSubmit)="saveDescription()">
+        <h2>Editar datos del reservorio</h2>
+        <mat-form-field>
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="name" maxlength="100" [readonly]="actions.submitting()" />
+          <mat-error>Escribe entre 3 y 100 caracteres.</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Ubicación</mat-label>
+          <input matInput formControlName="location" maxlength="250" [readonly]="actions.submitting()" />
+          <mat-error>Escribe entre 3 y 250 caracteres.</mat-error>
+        </mat-form-field>
+        <div class="actions">
+          <button mat-flat-button type="submit" [disabled]="actions.submitting()">Guardar</button>
+          <button mat-button type="button" [disabled]="actions.submitting()" (click)="editingDescription.set(false)">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    }
     <div class="panel">
       <dl>
         <dt>Grupo</dt>
